@@ -1,0 +1,4 @@
+# Production runtime dependencies
+requests>=2.28.0
+
+# Install dev extras with: pip install -e .[dev]

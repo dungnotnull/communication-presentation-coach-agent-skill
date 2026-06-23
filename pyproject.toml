@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "communication-presentation-coach"
+version = "0.1.0"
+description = "Speech/presentation analysis scored on structure, persuasion, clarity, and delivery with a coaching roadmap."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Communication Coach Team" },
+]
+keywords = ["presentation", "communication", "rhetoric", "coaching", "public-speaking"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+]
+dependencies = [
+    # Runtime is stdlib-only for deterministic rule-based scoring.
+    # requests is used by the optional knowledge updater.
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "ruff>=0.1.0",
+]
+crawl = [
+    "crawl4ai>=0.3.0",
+]
+
+[project.scripts]
+coach = "communication_presentation_coach.main:main"
+
+[project.urls]
+Homepage = "https://github.com/example/communication-presentation-coach"
+Repository = "https://github.com/example/communication-presentation-coach"
+Issues = "https://github.com/example/communication-presentation-coach/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/communication_presentation_coach"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "D", "UP", "B", "C4", "SIM"]
+ignore = ["D100", "D104"]
+
+[tool.ruff.pydocstyle]
+convention = "google"
